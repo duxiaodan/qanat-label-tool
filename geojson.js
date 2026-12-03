@@ -8,7 +8,7 @@
 
 function crsBlock(marks,opts) {
   const crs=opts?.crs || 'EPSG:32638';
-  if (!/^EPSG:326(37|38|39)$/.test(crs)) throw new Error('Unsupported coordinate system');
+  if (!/^EPSG:326(37|38|39|40)$/.test(crs)) throw new Error('Unsupported coordinate system');
   if ((marks||[]).some(m=>m.crs && m.crs!==crs)) throw new Error('Cannot combine different coordinate systems');
   return {type:'name',properties:{name:'urn:ogc:def:crs:EPSG::'+crs.split(':')[1]}};
 }

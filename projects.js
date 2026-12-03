@@ -3,6 +3,8 @@ export const PROJECT_MAPS = Object.freeze({
   Aleppo_2026_Q2: Object.freeze(['aleppo']),
   Dezful_2026_Q2: Object.freeze(['dezful']),
   EPAS_2026_Q2: Object.freeze(['erbil']),
+  Mashhad_2026_Q2: Object.freeze(['mashhad']),
+  Oman_2026_Q2: Object.freeze(['oman']),
   Test: Object.freeze(['erbil']),
 });
 export const PROJECTS = Object.freeze(Object.keys(PROJECT_MAPS).sort());
