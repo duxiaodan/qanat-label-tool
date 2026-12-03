@@ -4,8 +4,12 @@ export function predictionSources(manifest) {
   const cells = manifest.cells || [];
   const ids = new Set(cells.map(c => c.id));
   if (ids.size !== cells.length) throw new Error('Duplicate crop IDs');
-  const base = { id: 'default', label: manifest.location_id && manifest.location_id !== 'erbil' ? 'Trial095 best · exclude nodata' : 'Default model',
-    ...(manifest.location_id && manifest.location_id !== 'erbil' ? {checkpoint_sha256:manifest.build?.checkpoint_sha256,preprocessing:manifest.inference_preprocessing} : {}),
+  // A manifest may describe its first view in default_source (label and provenance only; id, heatmap, build_id and
+  // scores always come from the manifest itself). Manifests without it keep the historical label and metadata.
+  const declared = manifest.default_source && typeof manifest.default_source === 'object' ? manifest.default_source : null;
+  const { id: _id, heatmap: _heatmap, build_id: _build, scores: _scores, ...described } = declared || {};
+  const base = { id: 'default', ...(declared ? described : { label: manifest.location_id && manifest.location_id !== 'erbil' ? 'Trial095 best · exclude nodata' : 'Default model',
+    ...(manifest.location_id && manifest.location_id !== 'erbil' ? {checkpoint_sha256:manifest.build?.checkpoint_sha256,preprocessing:manifest.inference_preprocessing} : {}) }),
     heatmap: manifest.swath.heatmap || 'heatmap.enc',
     build_id: manifest.build?.build_id ?? null,
     scores: Object.fromEntries(cells.map(c => [c.id, c.p_pos])) };

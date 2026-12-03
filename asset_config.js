@@ -5,3 +5,10 @@ export const ASSET_BASE_URL = "https://qanat-label-assets.pages.dev/releases/jpe
 // Empty map and null pattern = everything comes from the release.
 export const LOCAL_ASSETS = Object.freeze({"manifest.enc": "manifest.v3models-20261119.enc"});
 export const LOCAL_ASSET_PATTERN = /^heatmap-v3models-20261119-[\w-]+\.enc$/;
+// Maps that are not in the release above (added 2026-12-02) are read from their own, later Cloudflare release:
+// every asset of such a map, manifest.enc included, is <base>locations/<map>/<name>, under its own name.
+// LOCAL_ASSETS and LOCAL_ASSET_PATTERN do not apply to these maps.
+export const LOCATION_BASE_URLS = Object.freeze({
+  mashhad: "https://qanat-label-assets.pages.dev/releases/hexagon-png-20261202-45fc09770431/",
+  oman: "https://qanat-label-assets.pages.dev/releases/hexagon-png-20261202-45fc09770431/",
+});
