@@ -5,6 +5,7 @@ export const LOCATIONS = Object.freeze({
   dezful: {name:'Dezful',crs:'EPSG:32639',originals:false},
   mashhad: {name:'Mashhad',crs:'EPSG:32640',originals:false},
   oman: {name:'Oman',crs:'EPSG:32640',originals:false},
+  sinjar_mosul: {name:'Sinjar-Mosul',crs:'EPSG:32637',originals:false},
 });
 export function locationId(search) {
   const value=new URLSearchParams(search).get('location') || 'erbil';
